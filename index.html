@@ -2464,7 +2464,7 @@ function setupEngranajesDinamico(lvl){
       state.juegoTerminado = true;
       markCompleted();
       playSound('success');
-      showFeedback(true, '¡Correcto! Se alinean por primera vez a los ' + lvl.correctAnswer + ' segundos. Ese número es el menor que es múltiplo de 4, 6 y 8 al mismo tiempo: 4×6=24, 6×4=24, 8×3=24.');
+      showFeedback(true, '¡Correcto! Se alinean por primera vez a los ' + lvl.correctAnswer + ' segundos. Ese número es el menor que es múltiplo de 3, 7 y 10 al mismo tiempo: 3×70=210, 7×30=210, 10×21=210.');
       setTimeout(function(){
         currentLevelIdx++;
         if(currentLevelIdx < levels.length) initLevel();
