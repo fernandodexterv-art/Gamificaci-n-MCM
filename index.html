@@ -2423,14 +2423,16 @@ function setupEngranajesDinamico(lvl){
     ctx.textBaseline = 'middle';
     ctx.fillText('t = ' + state.t.toFixed(1) + 's', canvas.width/2, 30);
 
-    // Detectar si los tres están alineados
-    // Están alineados cuando cada engranaje ha completado un número entero de vueltas
-    const alineados = lvl.numeros.every(function(n){
-      const vueltas = state.t / n;
-      return Math.abs(vueltas - Math.round(vueltas)) < 0.08;
-    });
+      // Detectar alineación comparando contra el MCM real (3,7,10 -> 210)
+    function mcm(a, b){
+      function mcd(x, y){ return y === 0 ? x : mcd(y, x % y); }
+      return Math.abs(a * b) / mcd(a, b);
+    }
+    const objetivo = lvl.numeros.reduce(function(a, b){ return mcm(a, b); });
+    const alineados = state.t >= objetivo - 0.05;
 
     if(alineados && state.t > 1 && !state.destelloMostrado){
+      state.t = objetivo;              // congela exactamente en 210.0
       state.destelloMostrado = true;
       state.momentoAlineado = Date.now();
       playSound('success');
