@@ -1532,6 +1532,26 @@ function setupFraccionesV2(lvl){
       }
     }
     
+        // ===== Marcado de coincidencia en el MCM =====
+    if(state.denominadorElegido){
+      const d = parseInt(state.denominadorElegido);
+      if(!isNaN(d) && d === lvl.correctAnswer){
+        html += '<div style="background:rgba(57,255,20,0.12);border:2px solid #39ff14;border-radius:12px;padding:15px;margin-bottom:15px;text-align:center;">';
+        html += '<div style="font-family:Orbitron;color:#39ff14;font-size:1rem;margin-bottom:10px;">✅ ¡COINCIDENCIA EN ' + d + '!</div>';
+        html += '<div style="margin-bottom:6px;"><span style="color:#00f2ff;font-family:Orbitron;font-size:0.8rem;">Múltiplos de ' + lvl.denomA + ':</span> ';
+        for(let k = lvl.denomA; k <= d; k += lvl.denomA){
+          const esCoin = (k === d);
+          html += '<span style="display:inline-block;margin:2px;padding:3px 7px;border-radius:6px;font-family:Orbitron;font-size:0.75rem;font-weight:bold;background:' + (esCoin ? '#39ff14' : '#00f2ff') + ';color:' + (esCoin ? '#000' : '#fff') + ';">' + k + '</span>';
+        }
+        html += '</div>';
+        html += '<div><span style="color:#ff0077;font-family:Orbitron;font-size:0.8rem;">Múltiplos de ' + lvl.denomB + ':</span> ';
+        for(let k = lvl.denomB; k <= d; k += lvl.denomB){
+          const esCoin = (k === d);
+          html += '<span style="display:inline-block;margin:2px;padding:3px 7px;border-radius:6px;font-family:Orbitron;font-size:0.75rem;font-weight:bold;background:' + (esCoin ? '#39ff14' : '#ff0077') + ';color:' + (esCoin ? '#000' : '#fff') + ';">' + k + '</span>';
+        }
+        html += '</div></div>';
+      }
+    }
     // Botón verificar
     if(!state.juegoTerminado){
       html += '<button class="btn btn-action" onclick="verificarFraccionesV2()">✅ Verificar Denominador</button>';
@@ -1559,7 +1579,7 @@ function setupFraccionesV2(lvl){
       const multA = lvl.correctAnswer / lvl.denomA;
 const multB = lvl.correctAnswer / lvl.denomB;
 const sumaNum = multA + multB;
-showFeedback(true, '¡Correcto! El m.c.m. de ' + lvl.denomA + ' y ' + lvl.denomB + ' es ' + lvl.correctAnswer + '. Con denominador ' + lvl.correctAnswer + ': 1/' + lvl.denomA + ' = ' + multA + '/' + lvl.correctAnswer + ' y 1/' + lvl.denomB + ' = ' + multB + '/' + lvl.correctAnswer + '. Suma: ' + multA + '/' + lvl.correctAnswer + ' + ' + multB + '/' + lvl.correctAnswer + ' = ' + sumaNum + '/' + lvl.correctAnswer + '.'); 
+showFeedback(true, '¡Correcto! El m.c.m. de ' + lvl.denomA + ' y ' + lvl.denomB + ' es ' + lvl.correctAnswer + '. Con denominador ' + lvl.correctAnswer + ': 1/' + lvl.denomA + ' = ' + (lvl.correctAnswer/lvl.denomA) + '/' + lvl.correctAnswer + ' y 1/' + lvl.denomB + ' = ' + (lvl.correctAnswer/lvl.denomB) + '/' + lvl.correctAnswer + '.'); 
       renderFracciones();
       setTimeout(function(){
         currentLevelIdx++;
