@@ -115,7 +115,7 @@ function playSound(p){
    type:"euler-reto", a:8, b:10, mcd:2, producto:80, correctAnswer:40},
   {num:6, nivel:2, caso:1, totalCasos:5, title:"El MCM en la Vida Real",
    desc:"<b>Nivel 2 — Aplicación:</b> Antes de resolver problemas con el MCM, descubre cómo funciona en situaciones reales: dos cápsulas espaciales salen juntas del mismo punto y necesitamos saber cuándo vuelven a encontrarse. Observa la animación y responde.",
-   type:"intro-capsulas", a:6, b:8, correctAnswer:24},
+   type:"intro-capsulas", a:4, b:9, correctAnswer:36},
   {num:7, nivel:2, caso:2, totalCasos:5, title:"Fábrica de Fracciones",
    desc:"<b>Nivel 2 — Aplicación:</b> Para sumar fracciones necesitamos el mismo denominador. El más eficiente es el m.c.m. Arrastra el denominador común correcto para igualar 1/4 y 1/6 y observa la vista previa visual.",
    type:"fracciones-mcm-v2", denomA:4, denomB:6, items:["12","24","10","16"], correctAnswer:"12"},
@@ -1556,7 +1556,10 @@ function setupFraccionesV2(lvl){
       state.juegoTerminado = true;
       markCompleted();
       playSound('success');
-      showFeedback(true, '¡Correcto! El m.c.m. de ' + lvl.denomA + ' y ' + lvl.denomB + ' es ' + lvl.correctAnswer + '. Con denominador 12: 1/4 = 3/12 y 1/6 = 2/12. Suma: 3/12 + 2/12 = 5/12.');
+      const multA = lvl.correctAnswer / lvl.denomA;
+const multB = lvl.correctAnswer / lvl.denomB;
+const sumaNum = multA + multB;
+showFeedback(true, '¡Correcto! El m.c.m. de ' + lvl.denomA + ' y ' + lvl.denomB + ' es ' + lvl.correctAnswer + '. Con denominador ' + lvl.correctAnswer + ': 1/' + lvl.denomA + ' = ' + multA + '/' + lvl.correctAnswer + ' y 1/' + lvl.denomB + ' = ' + multB + '/' + lvl.correctAnswer + '. Suma: ' + multA + '/' + lvl.correctAnswer + ' + ' + multB + '/' + lvl.correctAnswer + ' = ' + sumaNum + '/' + lvl.correctAnswer + '.'); 
       renderFracciones();
       setTimeout(function(){
         currentLevelIdx++;
