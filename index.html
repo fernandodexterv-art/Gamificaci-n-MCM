@@ -1656,7 +1656,7 @@ function setupCapsulasAnimado(lvl){
   state.juegoTerminado = false;
   state.frameContador = 0;
   state.framesPorSalto = 45;
-  state.maxPasos = 7;
+  state.maxPasos = Math.ceil(lvl.correctAnswer / Math.min(lvl.a, lvl.b));
   state.destelloMostrado = false;
   state.momentoCoincidencia = 0;
 
@@ -1777,16 +1777,20 @@ function setupCapsulasAnimado(lvl){
     }
 
     // Avanzar pasos alternadamente
-    if(!state.juegoTerminado && !state.destelloMostrado){
+      if(!state.juegoTerminado && !state.destelloMostrado){
       state.frameContador++;
       if(state.frameContador >= state.framesPorSalto){
         state.frameContador = 0;
-        const proxA = state.pasoA * lvl.a;
-        const proxB = state.pasoB * lvl.b;
-        if(proxA <= proxB && state.pasoA < state.maxPasos){
+        const posA = state.pasoA * lvl.a;
+        const posB = state.pasoB * lvl.b;
+        const objetivo = lvl.correctAnswer;
+
+        if(posA < objetivo && posA <= posB){
           state.pasoA++;
-        } else if(state.pasoB < state.maxPasos){
+        } else if(posB < objetivo){
           state.pasoB++;
+        } else if(posA < objetivo){
+          state.pasoA++;
         }
       }
     }
