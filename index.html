@@ -1520,14 +1520,37 @@ function setupFraccionesV2(lvl){
     });
     html += '</div>';
     
-    // Verificación visual si hay denominador
-    if(state.denominadorElegido && !state.juegoTerminado){
+        // ===== Verificación visual + marcado de coincidencia =====
+    if(state.denominadorElegido){
       const d = parseInt(state.denominadorElegido);
       if(!isNaN(d) && d % lvl.denomA === 0 && d % lvl.denomB === 0){
         const multA = d / lvl.denomA;
         const multB = d / lvl.denomB;
-        html += '<div style="background:rgba(57,255,20,0.1);border-left:4px solid #39ff14;padding:10px 15px;border-radius:6px;margin-bottom:10px;font-size:0.95rem;">';
-        html += 'Con denominador <b>' + d + '</b>: 1/' + lvl.denomA + ' = ' + multA + '/' + d + ', y 1/' + lvl.denomB + ' = ' + multB + '/' + d + '.';
+        const esMCM = (d === lvl.correctAnswer);
+
+        html += '<div style="background:rgba(57,255,20,0.12);border:2px solid #39ff14;border-radius:12px;padding:15px;margin-bottom:15px;text-align:center;">';
+        html += '<div style="font-family:Orbitron;color:#39ff14;font-size:1rem;margin-bottom:10px;">' + (esMCM ? '✅ ¡COINCIDENCIA EN ' + d + '!' : 'Con denominador ' + d + ':') + '</div>';
+
+        // Múltiplos de A — DETENIDOS exactamente en d
+        html += '<div style="margin-bottom:6px;"><span style="color:#00f2ff;font-family:Orbitron;font-size:0.8rem;">Múltiplos de ' + lvl.denomA + ':</span> ';
+        for(let k = lvl.denomA; k <= d; k += lvl.denomA){
+          const esCoin = (k === d);
+          html += '<span style="display:inline-block;margin:2px;padding:3px 7px;border-radius:6px;font-family:Orbitron;font-size:0.75rem;font-weight:bold;background:' + (esCoin ? '#39ff14' : '#00f2ff') + ';color:' + (esCoin ? '#000' : '#fff') + ';">' + k + '</span>';
+        }
+        html += '</div>';
+
+        // Múltiplos de B — DETENIDOS exactamente en d
+        html += '<div><span style="color:#ff0077;font-family:Orbitron;font-size:0.8rem;">Múltiplos de ' + lvl.denomB + ':</span> ';
+        for(let k = lvl.denomB; k <= d; k += lvl.denomB){
+          const esCoin = (k === d);
+          html += '<span style="display:inline-block;margin:2px;padding:3px 7px;border-radius:6px;font-family:Orbitron;font-size:0.75rem;font-weight:bold;background:' + (esCoin ? '#39ff14' : '#ff0077') + ';color:' + (esCoin ? '#000' : '#fff') + ';">' + k + '</span>';
+        }
+        html += '</div>';
+
+        // Explicación de la suma
+        html += '<div style="color:#fde047;font-family:Orbitron;font-size:0.85rem;margin-top:8px;">';
+        html += '1/' + lvl.denomA + ' = ' + multA + '/' + d + ' | 1/' + lvl.denomB + ' = ' + multB + '/' + d;
+        html += '</div>';
         html += '</div>';
       }
     }
