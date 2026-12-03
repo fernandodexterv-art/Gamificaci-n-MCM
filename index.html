@@ -1745,11 +1745,10 @@ function setupCapsulasAnimado(lvl){
     ctx.fillText('B', posB, yB);
 
     // Detectar coincidencia SIN revelar el número
-    const numA = state.pasoA * lvl.a;
+       const numA = state.pasoA * lvl.a;
     const numB = state.pasoB * lvl.b;
     
-    if(numA === numB && numA > 0 && !state.destelloMostrado){
-      // Solo destello visual, SIN texto numérico
+    if(numA === lvl.correctAnswer && numB === lvl.correctAnswer && !state.destelloMostrado){
       state.destelloMostrado = true;
       state.momentoCoincidencia = Date.now();
       playSound('success');
